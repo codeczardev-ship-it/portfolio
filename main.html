@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John A — Make.com Automation Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#07090f;
+--surface:#0e1118;
+--border:#1e2330;
+--accent:#00e5a0;
+--accent2:#7c6af7;
+--text:#f0f2f8;
+--muted:#6b7280;
+--card:#111520;
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:rgba(7,9,15,0.85);backdrop-filter:blur(12px)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-0.02em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:0.85rem;color:var(--muted);transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--accent);color:#07090f;padding:0.5rem 1.2rem;border-radius:6px;font-size:0.85rem;font-weight:500;transition:opacity 0.2s}
+.nav-cta:hover{opacity:0.85}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:7rem 2rem 4rem;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.3}
+.hero-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(0,229,160,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;max-width:780px;margin:0 auto;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(0,229,160,0.08);border:1px solid rgba(0,229,160,0.2);color:var(--accent);padding:0.4rem 1rem;border-radius:100px;font-size:0.78rem;font-weight:500;margin-bottom:2rem;letter-spacing:0.04em}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;line-height:1.0;letter-spacing:-0.04em;margin-bottom:1.5rem}
+h1 .line2{color:var(--accent)}
+.hero-sub{font-size:1.1rem;color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto 2.5rem;font-weight:300}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#07090f;padding:0.85rem 2rem;border-radius:8px;font-weight:500;font-size:0.95rem;transition:opacity 0.2s}
+.btn-primary:hover{opacity:0.85}
+.btn-secondary{border:1px solid var(--border);color:var(--text);padding:0.85rem 2rem;border-radius:8px;font-weight:400;font-size:0.95rem;transition:border-color 0.2s}
+.btn-secondary:hover{border-color:var(--accent)}
+
+/* STATS BAR */
+.stats{padding:2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface)}
+.stats-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat-val{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;color:var(--accent)}
+.stat-label{font-size:0.78rem;color:var(--muted);margin-top:0.2rem}
+
+/* SECTION */
+section{padding:5rem 2rem}
+.section-inner{max-width:960px;margin:0 auto}
+.section-tag{font-size:0.75rem;letter-spacing:0.12em;color:var(--accent);font-weight:500;margin-bottom:1rem;text-transform:uppercase}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:1rem}
+.section-sub{color:var(--muted);font-size:1rem;line-height:1.7;max-width:540px;font-weight:300}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--border);margin-top:3rem;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.service-card{background:var(--card);padding:2rem;transition:background 0.2s;cursor:default}
+.service-card:hover{background:#151a27}
+.service-icon{width:42px;height:42px;border-radius:10px;background:rgba(0,229,160,0.08);border:1px solid rgba(0,229,160,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:1.2rem}
+.service-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:0.5rem}
+.service-desc{font-size:0.85rem;color:var(--muted);line-height:1.6}
+.service-price{margin-top:1rem;font-size:0.78rem;color:var(--accent);font-weight:500}
+
+/* AUTOMATIONS SHOWCASE */
+.flow-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:2.5rem}
+.flow-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem;display:flex;align-items:flex-start;gap:1rem}
+.flow-num{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:var(--border);line-height:1;min-width:50px}
+.flow-content h3{font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:0.4rem}
+.flow-content p{font-size:0.82rem;color:var(--muted);line-height:1.5}
+.flow-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.8rem}
+.tag{font-size:0.72rem;padding:0.2rem 0.6rem;border-radius:100px;background:rgba(124,106,247,0.1);border:1px solid rgba(124,106,247,0.2);color:#a89cf7}
+
+/* TOOLS */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0.8rem;margin-top:2.5rem}
+.tool-pill{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:0.8rem 1rem;text-align:center;font-size:0.82rem;font-weight:500;transition:border-color 0.2s}
+.tool-pill:hover{border-color:var(--accent)}
+.tool-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 auto 0.4rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:2rem}
+.about-text p{color:var(--muted);line-height:1.8;font-size:0.95rem;font-weight:300;margin-bottom:1rem}
+.about-text strong{color:var(--text);font-weight:500}
+.about-cards{display:flex;flex-direction:column;gap:1rem}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem}
+.about-card-icon{width:36px;height:36px;border-radius:8px;background:rgba(0,229,160,0.08);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.about-card-text{font-size:0.85rem;font-weight:500}
+.about-card-sub{font-size:0.78rem;color:var(--muted)}
+
+/* CTA */
+.cta-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5rem 2rem;text-align:center}
+.cta-inner{max-width:600px;margin:0 auto}
+.cta-inner h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:1rem}
+.cta-inner p{color:var(--muted);font-size:1rem;line-height:1.7;margin-bottom:2rem;font-weight:300}
+
+/* FOOTER */
+footer{padding:2rem;text-align:center;color:var(--muted);font-size:0.82rem;border-top:1px solid var(--border)}
+footer span{color:var(--accent)}
+
+@media(max-width:640px){
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">John<span>A</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#work">Automations</a>
+    <a href="#tools">Tools</a>
+    <a href="#about">About</a>
+  </div>
+  <a href="https://fiverr.com/foundersagency" class="nav-cta">Hire Me on Fiverr</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for new projects</div>
+    <h1>
+      Make.com<br>
+      <span class="line2">Automation</span><br>
+      Specialist
+    </h1>
+    <p class="hero-sub">Agencies. Hotels. Traders. Coaches. E-commerce stores. No matter what business you run — if your team is stuck doing manually what a system could handle automatically, that's exactly where I come in. I build self-running workflows so your business grows without the extra workload.</p>
+    <div class="hero-btns">
+      <a href="https://fiverr.com/foundersagency" class="btn-primary">View Fiverr Gigs</a>
+      <a href="#work" class="btn-secondary">See My Work</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div><div class="stat-val">50+</div><div class="stat-label">Automations Built</div></div>
+    <div><div class="stat-val">30+</div><div class="stat-label">Hours Saved Per Client</div></div>
+    <div><div class="stat-val">10+</div><div class="stat-label">App Integrations</div></div>
+    <div><div class="stat-val">100%</div><div class="stat-label">Custom Solutions</div></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="section-inner">
+    <div class="section-tag">What I offer</div>
+    <h2 class="section-title">Services Built<br>for Agencies</h2>
+    <p class="section-sub">Every workflow is custom-built around your exact tools, team, and goals — no templates, no shortcuts.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <div class="service-title">Multi-Step Workflow Automation</div>
+        <div class="service-desc">End-to-end Make.com scenarios connecting your CRM, email, Slack, and project tools into one seamless pipeline.</div>
+        <div class="service-price">From $80</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <div class="service-title">Lead Capture & Nurture Systems</div>
+        <div class="service-desc">Automated multi-channel funnels that route, score, and follow up with leads without any manual work.</div>
+        <div class="service-price">From $100</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <div class="service-title">Client Reporting Automation</div>
+        <div class="service-desc">Auto-generate and send branded PDF reports every week by pulling live data from Google Ads, Meta, and more.</div>
+        <div class="service-price">From $120</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔁</div>
+        <div class="service-title">CRM & HubSpot Integration</div>
+        <div class="service-desc">Connect Make.com with HubSpot to automate deal stages, contact scoring, and follow-up sequences automatically.</div>
+        <div class="service-price">From $150</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <div class="service-title">AI-Powered Workflow Systems</div>
+        <div class="service-desc">Embed GPT-4 into your automations to categorize tickets, generate content, summarize data, or reply to clients.</div>
+        <div class="service-price">From $200</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📅</div>
+        <div class="service-title">Appointment & Booking Flows</div>
+        <div class="service-desc">Full booking automation — confirmations, reminders, no-show recovery, and post-call follow-ups all on autopilot.</div>
+        <div class="service-price">From $80</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="background:var(--surface);border-top:1px solid var(--border)">
+  <div class="section-inner">
+    <div class="section-tag">Automation examples</div>
+    <h2 class="section-title">What I Build</h2>
+    <p class="section-sub">Real-world complex automations I design and deploy for agency clients.</p>
+    <div class="flow-grid">
+      <div class="flow-item">
+        <div class="flow-num">01</div>
+        <div class="flow-content">
+          <h3>Lead-to-Close Agency Pipeline</h3>
+          <p>Facebook Lead Ad → HubSpot contact → scored + routed → email sequence → Slack alert → Asana task → Google Sheets log</p>
+          <div class="flow-tags"><span class="tag">Make.com</span><span class="tag">HubSpot</span><span class="tag">Facebook Ads</span><span class="tag">Slack</span></div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">02</div>
+        <div class="flow-content">
+          <h3>Weekly Intelligence Report System</h3>
+          <p>Every Monday — pull Stripe + HubSpot + Google Ads data → compile in Sheets → GPT-4 summary → branded email to CEO</p>
+          <div class="flow-tags"><span class="tag">Make.com</span><span class="tag">Stripe</span><span class="tag">OpenAI</span><span class="tag">Google Ads</span></div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">03</div>
+        <div class="flow-content">
+          <h3>AI Support Ticket Router</h3>
+          <p>New Gmail support email → GPT-4 classifies category → routes to Slack channel → Zendesk ticket created → auto-reply sent</p>
+          <div class="flow-tags"><span class="tag">Make.com</span><span class="tag">OpenAI</span><span class="tag">Zendesk</span><span class="tag">Gmail</span></div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">04</div>
+        <div class="flow-content">
+          <h3>Failed Payment Recovery Sequence</h3>
+          <p>Stripe failed charge → tag in ActiveCampaign → Day 1 email → Day 3 SMS → Day 5 final email → pause subscription + notify team</p>
+          <div class="flow-tags"><span class="tag">Make.com</span><span class="tag">Stripe</span><span class="tag">ActiveCampaign</span><span class="tag">Twilio</span></div>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-num">05</div>
+        <div class="flow-content">
+          <h3>Social Media Repurposing Engine</h3>
+          <p>New YouTube video → transcript extracted → GPT-4 generates tweets + LinkedIn + IG caption → scheduled in Buffer → Notion log</p>
+          <div class="flow-tags"><span class="tag">Make.com</span><span class="tag">YouTube</span><span class="tag">OpenAI</span><span class="tag">Buffer</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="section-inner">
+    <div class="section-tag">Tech stack</div>
+    <h2 class="section-title">Tools I Work With</h2>
+    <p class="section-sub">I connect your existing tools — no need to switch platforms or rebuild from scratch.</p>
+    <div class="tools-grid">
+      <div class="tool-pill"><div class="dot"></div>Make.com</div>
+      <div class="tool-pill"><div class="dot"></div>HubSpot</div>
+      <div class="tool-pill"><div class="dot"></div>ActiveCampaign</div>
+      <div class="tool-pill"><div class="dot"></div>Slack</div>
+      <div class="tool-pill"><div class="dot"></div>Stripe</div>
+      <div class="tool-pill"><div class="dot"></div>Gmail</div>
+      <div class="tool-pill"><div class="dot"></div>Twilio</div>
+      <div class="tool-pill"><div class="dot"></div>OpenAI</div>
+      <div class="tool-pill"><div class="dot"></div>Airtable</div>
+      <div class="tool-pill"><div class="dot"></div>Notion</div>
+      <div class="tool-pill"><div class="dot"></div>Google Sheets</div>
+      <div class="tool-pill"><div class="dot"></div>Shopify</div>
+      <div class="tool-pill"><div class="dot"></div>Asana</div>
+      <div class="tool-pill"><div class="dot"></div>Zendesk</div>
+      <div class="tool-pill"><div class="dot"></div>Calendly</div>
+      <div class="tool-pill"><div class="dot"></div>Buffer</div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--surface);border-top:1px solid var(--border)">
+  <div class="section-inner">
+    <div class="section-tag">About me</div>
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title">The Agency<br>Automation Expert</h2>
+        <div class="about-text" style="margin-top:1.5rem">
+          <p>I'm a <strong>Business Automation Specialist</strong> with a sharp focus on Make.com workflow engineering. I help marketing agencies, coaches, and online businesses eliminate repetitive tasks, reduce human error, and scale their operations.</p>
+          <p>My expertise lies in designing <strong>multi-step automation systems</strong> that connect your CRMs, marketing tools, payment platforms, and communication channels into one seamless, self-running operation.</p>
+          <p>What I build doesn't just save time — it builds <strong>infrastructure that grows with your business</strong>. If you're tired of doing manually what a system could handle automatically — you're in the right place.</p>
+        </div>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-icon">🎯</div>
+          <div><div class="about-card-text">Niche Specialist</div><div class="about-card-sub">Make.com for marketing agencies only</div></div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">⚡</div>
+          <div><div class="about-card-text">Fast Delivery</div><div class="about-card-sub">Most workflows delivered in 24–48 hours</div></div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🔒</div>
+          <div><div class="about-card-text">Documented Systems</div><div class="about-card-sub">Every build comes with full documentation</div></div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🌍</div>
+          <div><div class="about-card-text">Based in Germany</div><div class="about-card-sub">Serving clients globally via Fiverr</div></div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">💬</div>
+          <div><div class="about-card-text">Speaks English</div><div class="about-card-sub">Clear communication throughout every project</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <div class="cta-inner">
+    <h2>Ready to Automate<br>Your Agency?</h2>
+    <p>Let's build a system that works while you sleep. Message me on Fiverr and we'll scope your first automation together — no fluff, just results.</p>
+    <a href="https://fiverr.com/foundersagency" class="btn-primary">Get Started on Fiverr →</a>
+  </div>
+</div>
+
+<footer>
+  Built by <span>John A</span> · Make.com Automation Expert · Germany
+</footer>
+
+</body>
+</html>
